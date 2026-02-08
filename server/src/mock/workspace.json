@@ -1,0 +1,23 @@
+{
+  "workspace": { "name": "TechStartup HQ", "id": "mock-ws-1" },
+  "members": [
+    { "name": "Alex", "role": "CEO", "accessLevel": "admin" },
+    { "name": "Jordan", "role": "Cloud Engineer", "accessLevel": "admin" },
+    { "name": "Sam", "role": "Dev Lead", "accessLevel": "member" },
+    { "name": "Taylor", "role": "Designer", "accessLevel": "member" }
+  ],
+  "spaces": [
+    {
+      "name": "Engineering",
+      "lists": ["Sprint Backlog", "Bug Tracker", "Tech Debt"]
+    },
+    {
+      "name": "Product",
+      "lists": ["Roadmap", "Feature Requests", "Release Notes"]
+    },
+    {
+      "name": "Operations",
+      "lists": ["Hiring Pipeline", "Vendor Management", "IT Setup"]
+    }
+  ]
+}
