@@ -4,19 +4,64 @@ import { buildIntakePrompt } from "../prompts/intake.js";
 import { buildStepPrompt } from "../prompts/step.js";
 import { getWorkspaceData } from "./clickup-adapter.js";
 
-const client = new Anthropic();
+const REQUEST_TIMEOUT_MS = 60_000;
+
+function getClient(): Anthropic {
+  const apiKey = process.env.ANTHROPIC_API_KEY;
+  if (!apiKey) {
+    throw new Error(
+      "ANTHROPIC_API_KEY is not set. Add it to your .env file or environment variables."
+    );
+  }
+  return new Anthropic({ apiKey });
+}
+
+async function callClaude(
+  prompt: string,
+  maxTokens: number,
+  label: string
+): Promise<string> {
+  const client = getClient();
+  const promptLen = prompt.length;
+  console.log(`[claude/${label}] sending request (prompt: ${promptLen} chars)`);
+  const start = Date.now();
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+
+  try {
+    const message = await client.messages.create(
+      {
+        model: "claude-sonnet-4-5-20250929",
+        max_tokens: maxTokens,
+        messages: [{ role: "user", content: prompt }],
+      },
+      { signal: controller.signal }
+    );
+
+    const elapsed = Date.now() - start;
+    console.log(`[claude/${label}] response received (${elapsed}ms)`);
+
+    return message.content[0].type === "text" ? message.content[0].text : "";
+  } catch (err: unknown) {
+    const elapsed = Date.now() - start;
+    if (err instanceof Error && err.name === "AbortError") {
+      console.error(`[claude/${label}] request timed out after ${elapsed}ms`);
+      throw new Error(`Claude request timed out after ${REQUEST_TIMEOUT_MS}ms`);
+    }
+    console.error(`[claude/${label}] request failed after ${elapsed}ms:`, err);
+    throw err;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
 
 export async function generateTrainingPlan(request: IntakeRequest): Promise<TrainingPlan> {
   const workspace = await getWorkspaceData();
   const prompt = buildIntakePrompt(request, workspace);
 
-  const message = await client.messages.create({
-    model: "claude-sonnet-4-5-20250929",
-    max_tokens: 4096,
-    messages: [{ role: "user", content: prompt }],
-  });
+  const text = await callClaude(prompt, 4096, "intake");
 
-  const text = message.content[0].type === "text" ? message.content[0].text : "";
   const jsonMatch = text.match(/```json\n?([\s\S]*?)\n?```/) || text.match(/(\{[\s\S]*\})/);
 
   if (!jsonMatch) {
@@ -30,13 +75,7 @@ export async function generateStepDetail(request: StepDetailRequest): Promise<St
   const workspace = await getWorkspaceData();
   const prompt = buildStepPrompt(request, workspace);
 
-  const message = await client.messages.create({
-    model: "claude-sonnet-4-5-20250929",
-    max_tokens: 2048,
-    messages: [{ role: "user", content: prompt }],
-  });
-
-  const text = message.content[0].type === "text" ? message.content[0].text : "";
+  const text = await callClaude(prompt, 2048, "step");
 
   return {
     stepId: request.stepId,
