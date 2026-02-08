@@ -1,4 +1,4 @@
-import type { IntakeRequest, WorkspaceData } from "../../../shared/types.js";
+import type { IntakeRequest, WorkspaceData, WorkspaceSpace, WorkspaceMember } from "../../../shared/types.js";
 
 const roleHints: Record<string, string> = {
   CEO: `This user is a CEO/executive. Focus on:
@@ -41,8 +41,8 @@ export function buildIntakePrompt(request: IntakeRequest, workspace: WorkspaceDa
 ## Context
 - Organization: ${config.orgContext || "A tech startup"}
 - Workspace: "${workspace.workspace.name}"
-- Spaces: ${workspace.spaces.map((s) => `${s.name} (${s.lists.join(", ")})`).join("; ")}
-- Team members: ${workspace.members.map((m) => `${m.name} (${m.role})`).join(", ")}
+- Spaces: ${workspace.spaces.map((s: WorkspaceSpace) => `${s.name} (${s.lists.join(", ")})`).join("; ")}
+- Team members: ${workspace.members.map((m: WorkspaceMember) => `${m.name} (${m.role})`).join(", ")}
 - Training strictness: ${config.strictness}/100 (0 = exploratory, 100 = prescribed)
 
 ## User Profile

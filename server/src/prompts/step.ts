@@ -1,8 +1,8 @@
-import type { StepDetailRequest, WorkspaceData } from "../../../shared/types.js";
+import type { LearningStyle, StepDetailRequest, TrainingStep, WorkspaceData, WorkspaceSpace } from "../../../shared/types.js";
 
 export function buildStepPrompt(request: StepDetailRequest, workspace: WorkspaceData): string {
   const { stepId, plan, config } = request;
-  const step = plan.steps.find((s) => s.id === stepId);
+  const step = plan.steps.find((s: TrainingStep) => s.id === stepId);
 
   if (!step) {
     throw new Error(`Step ${stepId} not found in plan`);
@@ -56,13 +56,13 @@ Resist the urge to explain — let them discover. Give only the minimum needed t
     },
   };
 
-  const style = styleGuides[plan.learningStyle];
+  const style = styleGuides[plan.learningStyle as LearningStyle];
 
   return `You are a friendly software trainer helping someone learn ClickUp.
 
 ## Context
 - Organization: ${config.orgContext || "A tech startup"}
-- Workspace: "${workspace.workspace.name}" with spaces: ${workspace.spaces.map((s) => s.name).join(", ")}
+- Workspace: "${workspace.workspace.name}" with spaces: ${workspace.spaces.map((s: WorkspaceSpace) => s.name).join(", ")}
 - User's role: ${plan.role}
 - Learning style: ${plan.learningStyle}
 
@@ -79,7 +79,7 @@ ${style.approach}
 ## Instructions
 Generate detailed training content for this step. The content MUST:
 1. Be directly relevant to the user's role as ${plan.role}
-2. Reference the actual workspace structure (spaces: ${workspace.spaces.map((s) => s.name).join(", ")}) where applicable
+2. Reference the actual workspace structure (spaces: ${workspace.spaces.map((s: WorkspaceSpace) => s.name).join(", ")}) where applicable
 3. Be practical and immediately actionable
 4. STRICTLY match the learning style format above — a "show-me" response should look completely different from a "let-me-try" response
 5. Be warm and encouraging — never condescending
