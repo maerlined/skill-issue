@@ -1,20 +1,15 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-
-function Placeholder({ name }: { name: string }) {
-  return (
-    <div className="flex min-h-screen items-center justify-center">
-      <h1 className="text-2xl font-semibold text-muted-foreground">{name}</h1>
-    </div>
-  );
-}
+import { IntakeWizard } from "@/components/intake/IntakeWizard";
+import { TrainingFlow } from "@/components/training/TrainingFlow";
+import { AdminSetup } from "@/components/admin/AdminSetup";
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Placeholder name="Intake Wizard" />} />
-        <Route path="/learn" element={<Placeholder name="Training Flow" />} />
-        <Route path="/admin" element={<Placeholder name="Admin Setup" />} />
+        <Route path="/" element={<IntakeWizard />} />
+        <Route path="/learn" element={<TrainingFlow />} />
+        <Route path="/admin" element={<AdminSetup />} />
       </Routes>
     </BrowserRouter>
   );
