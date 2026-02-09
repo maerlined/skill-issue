@@ -24,3 +24,4 @@ Each event gets its own subfolder: `YYYY-MM-DD_severity_ID_sessionID_windowID/`
 | Folder | ID | Severity | Status | Summary |
 |--------|----|----------|--------|---------|
 | `2026-02-08_critical_DEV-001_init_bg/` | DEV-001 | Critical | Closed | Worker agents spawned on Opus instead of Haiku |
+| `2026-02-09_major_DEV-002_init_vscode/` | DEV-002 | Major | Open | Coordinator self-reviewed and merged without dedicated review |
