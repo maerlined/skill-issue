@@ -25,3 +25,17 @@ Quality/process flows and feature work MUST be kept separate at all times:
 - Stashed quality files before revert, restored on process branch
 - Background agent (af787b9) failed — bash permissions auto-denied in background mode. Executed fix in foreground instead.
 - TODO.md #19–#25 re-apply and final commit pending
+
+## Resolution — 2026-02-09 (QCR-012)
+
+Corrective actions completed:
+- [x] Revert done (`fb034ef`)
+- [x] TODO sync redone via `chore/todo-sync-and-quality` branch, merged as PR #26 (`4b7b3a9`)
+
+Preventive actions addressed by Option B branch strategy (DEV-016 CAPA):
+- [x] Quality files go to main via coordinator only — workers prohibited in agent defs
+- [x] Parallel session discipline codified: coordinator owns quality, workers own feature code
+- [ ] Git hook for push-to-main warning (deferred — low priority with agent guardrails)
+- [ ] Never chain `git push` (standing instruction — not enforceable via tooling)
+
+**Status: CLOSED** — root cause addressed by branch strategy + agent guardrails
