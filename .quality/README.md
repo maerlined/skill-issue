@@ -29,3 +29,4 @@ Each event gets its own subfolder: `YYYY-MM-DD_severity_ID_sessionID_windowID/`
 | `2026-02-09_minor_DEV-004_init_vscode/` | DEV-004 | Minor | Closed | Unnecessary clean reinstall after config-only merge |
 | `2026-02-09_major_DEV-005_init_vscode/` | DEV-005 | Major | Closed | Violated append-only rule on quality file — used replace instead of append |
 | `2026-02-09_major_DEV-006_init_vscode/` | DEV-006 | Major | Closed | Quality event files left uncommitted |
+| `2026-02-09_minor_DEV-007_init_vscode/` | DEV-007 | Minor | Closed | Post-merge/post-team cleanup not performed |
