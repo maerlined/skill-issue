@@ -33,3 +33,4 @@ Each event gets its own subfolder: `YYYY-MM-DD_severity_ID_sessionID_windowID/`
 | `2026-02-09_minor_DEV-008_init_vscode/` | DEV-008 | Minor | Closed | Skipped QCR for verification template edit |
 | `2026-02-09_major_DEV-009_init_vscode/` | DEV-009 | Major | Closed | Repeat of DEV-006 — quality file left uncommitted, CAPA escalated |
 | `2026-02-09_minor_DEV-010_init_vscode/` | DEV-010 | Minor | Closed | User interruption split atomic pair — pre-response gate is the fix |
+| `2026-02-09_major_DEV-002_init_vscode/` | DEV-002 | Major | Closed | CAPAs implemented: review policy (haiku agent or Copilot), PR-only merges, no self-review |
