@@ -8,7 +8,7 @@ export function buildStepPrompt(request: StepDetailRequest, workspace: Workspace
     throw new Error(`Step ${stepId} not found in plan`);
   }
 
-  const styleGuides = {
+  const styleGuides: Record<LearningStyle, { approach: string; format: string }> = {
     "show-me": {
       approach: `VISUAL WALKTHROUGH FORMAT — the user learns by watching/following along.
 
@@ -56,7 +56,7 @@ Resist the urge to explain — let them discover. Give only the minimum needed t
     },
   };
 
-  const style = styleGuides[plan.learningStyle as LearningStyle];
+  const style = styleGuides[plan.learningStyle];
 
   return `You are a friendly software trainer helping someone learn ClickUp.
 
