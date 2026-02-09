@@ -12,3 +12,5 @@
 | QCR-006 | Add Indirectives section to quality.md (transparency, trust, agency) | `memory/quality.md` | low | PENDING REVIEW — live-directed during conversation | n/a (memory file) | n/a |
 | QCR-007 | Add post-hoc QCR gate rule + DEV-012 cross-project log entry to quality.md | `memory/quality.md` | low | PENDING REVIEW — CAPA implementation for DEV-012 | n/a (memory file) | n/a |
 | QCR-008 | Move `ingy_use-case.ipynb` to `docs/architecture/` | `docs/architecture/`, root | low | pre-approved — no code touched, file move only — signed maerlined | n/a (directory restructure) | `8e5a661` |
+| QCR-009 | Rewrite memory/agent-teams.md (two-session pipeline, tmux integration) | `memory/agent-teams.md` (global policy) | low | PENDING REVIEW — corrected workflow per confused-session log | n/a (memory file) | n/a |
+| QCR-010 | Rewrite memory/tmux.md (profile system, SETUP hook, VS Code integration) | `memory/tmux.md` (reference) | low | PENDING REVIEW — aligned with timonX profile format | n/a (memory file) | n/a |
