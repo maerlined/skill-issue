@@ -37,3 +37,4 @@ Each event gets its own subfolder: `YYYY-MM-DD_severity_ID_sessionID_windowID/`
 | `2026-02-09_minor_DEV-011_init_vscode/` | DEV-011 | Minor | Closed | QCR numbering collision — correction convention established |
 | `2026-02-09_major_DEV-012_init_vscode/` | DEV-012 | Major | Closed | Skipped QCR for quality.md edit (recurrence of DEV-008) — post-hoc QCR gate established |
 | `2026-02-09_minor_DEV-013_init_vscode/` | DEV-013 | Minor | Open | Append-only violation on QCR log — used replace instead of append (recurrence of DEV-005) |
+| `2026-02-09_minor_DEV-014_init_vscode/` | DEV-014 | Minor | Open | GitHub API 404 on PR review comment replies — fell back to consolidated PR comment |
