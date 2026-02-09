@@ -12,6 +12,7 @@ import { buildIntakePrompt } from "../prompts/intake.js";
 import { buildStepPrompt } from "../prompts/step.js";
 import { buildAdaptiveIntakePrompt } from "../prompts/adaptive-intake.js";
 import { getWorkspaceData } from "./clickup-adapter.js";
+import { getMockAdaptiveResponse } from "../mock/adaptive-intake-script.js";
 
 const REQUEST_TIMEOUT_MS = 60_000;
 
@@ -133,6 +134,14 @@ const FALLBACK_QUESTION: AdaptiveIntakeResponse = {
 export async function generateNextQuestionOrPlan(
   request: AdaptiveIntakeRequest
 ): Promise<AdaptiveIntakeResponse> {
+  // Mock mode: return scripted questions without calling any LLM
+  const hasApiKey = !!process.env.ANTHROPIC_API_KEY && process.env.ANTHROPIC_API_KEY !== "your-api-key-here";
+  if (request.config.useMock || !hasApiKey) {
+    const { answers } = request.conversationState;
+    console.log(`[adaptive-intake/mock] returning scripted response for answer count ${answers.length}`);
+    return getMockAdaptiveResponse(answers.length, answers);
+  }
+
   const workspace = await getWorkspaceData() as IngyWorkspaceData;
   const prompt = buildAdaptiveIntakePrompt(request, workspace);
 
