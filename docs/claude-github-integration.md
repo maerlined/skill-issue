@@ -33,7 +33,7 @@ type changes, performance, complex logic.
 From any Claude Code session, check for pending reviews:
 
 ```bash
-gh pr list --repo maerlined/skill-issue --label claude-review --state open
+gh pr list --label claude-review --state open
 ```
 
 Then for each PR:
@@ -52,16 +52,16 @@ This includes:
 
 ## Cost
 
-- GitHub Action: free (just labeling, no compute)
-- Copilot review: free (included in GitHub plan)
-- Claude review: free (runs in local Claude Code session on Max subscription)
-- Total: $0
+- GitHub Action: consumes standard GitHub Actions minutes (no Claude API calls)
+- Copilot review: included in your GitHub plan (no additional Claude API cost)
+- Claude review: uses a local Claude Code session on a Max subscription (no Claude API metering)
+- Summary: no Claude API cost; overall cost depends on your GitHub plan and Claude subscription
 
 ## Setup checklist
 
 - [x] `.github/workflows/claude-flag.yml` — comment watcher
 - [x] `.github/instructions/review-escalation.instructions.md` — Copilot instructions
-- [ ] Create `claude-review` label on GitHub repo
+- [x] Create `claude-review` label on GitHub repo
 - [ ] Test end-to-end: comment @claude on a PR → label appears → review from session
 
 ## Future / TODO
