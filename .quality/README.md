@@ -41,3 +41,5 @@ Each event gets its own subfolder: `YYYY-MM-DD_severity_ID_sessionID_windowID/`
 | `2026-02-09_minor_DEV-015_init_vscode/` | DEV-015 | Minor | Open | Ghost files from rejected Write + VS Code auto-save — phantom errors in problems tab |
 | `2026-02-09_major_DEV-016_init_vscode/` | DEV-016 | Major | Open | Quality/process files committed to feature branch instead of main — branch strategy undefined |
 | `2026-02-09_major_DEV-017_init_vscode/` | DEV-017 | Major | Open | Direct commit and push to main — TODO sync bypassed feature branch + PR workflow |
+| `2026-02-09_major_DEV-016_init_vscode/` | DEV-016 | Major | Closed | CAPA resolved: Option B branch strategy — quality files to main via coordinator only (QCR-012) |
+| `2026-02-09_major_DEV-017_init_vscode/` | DEV-017 | Major | Closed | CAPA resolved: corrective actions complete, preventive via Option B + agent guardrails (QCR-012) |
