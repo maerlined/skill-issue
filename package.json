@@ -2,11 +2,18 @@
   "name": "skill-issue",
   "private": true,
   "version": "0.1.0",
-  "workspaces": [
-    "client",
-    "server",
-    "shared"
-  ],
+  "workspaces": {
+    "packages": [
+      "client",
+      "server",
+      "shared"
+    ],
+    "nohoist": [
+      "client/vite",
+      "client/@tailwindcss/vite",
+      "client/@vitejs/**"
+    ]
+  },
   "scripts": {
     "dev": "concurrently -n client,server -c blue,green \"yarn workspace client dev\" \"yarn workspace server dev\"",
     "build": "yarn workspace shared build && yarn workspace server build && yarn workspace client build",
