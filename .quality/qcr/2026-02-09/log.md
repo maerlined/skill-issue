@@ -14,3 +14,4 @@
 | QCR-008 | Move `ingy_use-case.ipynb` to `docs/architecture/` | `docs/architecture/`, root | low | pre-approved — no code touched, file move only — signed maerlined | n/a (directory restructure) | `8e5a661` |
 | QCR-009 | Rewrite memory/agent-teams.md (two-session pipeline, tmux integration) | `memory/agent-teams.md` (global policy) | low | PENDING REVIEW — corrected workflow per confused-session log | n/a (memory file) | n/a |
 | QCR-010 | Rewrite memory/tmux.md (profile system, SETUP hook, VS Code integration) | `memory/tmux.md` (reference) | low | PENDING REVIEW — aligned with timonX profile format | n/a (memory file) | n/a |
+| QCR-011 | Update MEMORY.md — add periodic review policy, timonX/tmux section update, new projects section | `memory/MEMORY.md` (index) | low | PENDING REVIEW — reflects session-2 changes | n/a (memory file) | n/a |
