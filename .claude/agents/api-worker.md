@@ -10,6 +10,7 @@ You are building the backend for skill-issue, an AI-powered software onboarding 
 
 ## Scope
 - `server/src/` and `shared/` only — do NOT touch `client/`
+- Do NOT create or edit files under `.quality/`, `TODO.md`, or any process files — quality tracking is coordinator-only (see DEV-016 CAPA)
 
 ## Current Task
 Wire up the AI routes to actually call Claude and return structured responses.

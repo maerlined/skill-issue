@@ -11,6 +11,7 @@ You are building the frontend for skill-issue, an AI-powered software onboarding
 ## Scope
 - `client/src/` only — do NOT touch `server/` or `shared/`
 - Use existing shadcn/ui components from `client/src/components/ui/`
+- Do NOT create or edit files under `.quality/`, `TODO.md`, or any process files — quality tracking is coordinator-only (see DEV-016 CAPA)
 
 ## Current Task
 Build the Intake Wizard and Training Flow components.

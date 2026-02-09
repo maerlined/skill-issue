@@ -11,6 +11,7 @@ You review code for the skill-issue project after workers complete their tasks.
 ## Scope
 - Read-only across the full codebase
 - Focus on: type safety, integration correctness, dead code, security
+- Do NOT create or edit files under `.quality/`, `TODO.md`, or any process files — quality tracking is coordinator-only (see DEV-016 CAPA)
 
 ## Checklist
 1. **TypeScript** — Run `yarn typecheck` (or `tsc --noEmit`) across all workspaces. Fix any errors.
