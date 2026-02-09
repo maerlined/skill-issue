@@ -18,3 +18,4 @@ Source for GitHub issues. Synced at session boundaries via Claude Code.
 - [ ] Periodic Claude review pickup — schedule mechanism (daily/every 2 days) or manual trigger from session (#14)
 - [ ] Explore dependabot as "taxi service" — piggyback weekly dependabot run to trigger Claude issue/review pickup (#15)
 - [ ] Define PR review thread resolution workflow — who resolves, when, how (#16)
+- [ ] Design quality-commit resilience for user interruptions — queue, bundling, or eventual consistency (#17)
