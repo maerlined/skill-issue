@@ -1,0 +1,26 @@
+# Quality Events
+
+This folder tracks deviations, CAPAs, and quality events for this project.
+
+## Structure
+Each event gets its own subfolder: `YYYY-MM-DD_severity_ID_sessionID_windowID/`
+- `sessionID`: first 6 chars of the Claude session/conversation ID (or `manual`)
+- `windowID`: terminal context (e.g. `term1`, `pane2`, `vscode`, `bg` for background agents)
+- `deviation.md` — what happened, RCA, 5-why
+- `capa.md` — corrective and preventive actions with implementation status
+
+## Severity Levels
+- **critical** — cost impact, data loss, process violation with real consequences
+- **major** — significant quality gap, wrong output, missed requirements
+- **minor** — cosmetic, inefficiency, non-blocking issues
+
+## Naming Convention
+- `DEV-NNN` — Deviations (unplanned events, process violations)
+- `CAPA-NNN` — Standalone CAPAs not tied to a specific deviation
+- `OBS-NNN` — Observations (potential issues worth monitoring)
+
+## Active Events
+
+| Folder | ID | Severity | Status | Summary |
+|--------|----|----------|--------|---------|
+| `2026-02-08_critical_DEV-001_init_bg/` | DEV-001 | Critical | Closed | Worker agents spawned on Opus instead of Haiku |
