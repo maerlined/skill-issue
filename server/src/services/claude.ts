@@ -68,7 +68,29 @@ export async function generateTrainingPlan(request: IntakeRequest): Promise<Trai
     throw new Error("Failed to parse training plan from AI response");
   }
 
-  return JSON.parse(jsonMatch[1]) as TrainingPlan;
+  const parsed = JSON.parse(jsonMatch[1]) as Partial<TrainingPlan>;
+
+  // Apply sensible defaults for partial responses
+  const plan: TrainingPlan = {
+    userId: parsed.userId || "user-1",
+    role: parsed.role || request.answers.role,
+    learningStyle: parsed.learningStyle || request.answers.learningStyle,
+    steps: (parsed.steps || []).map((step: any, index: number) => ({
+      id: step.id || `step-${index + 1}`,
+      title: step.title || "Untitled step",
+      summary: step.summary || "Learn this ClickUp feature",
+      estimatedMinutes: step.estimatedMinutes || 10,
+      category: step.category || "navigation",
+      completed: step.completed ?? false,
+    })),
+    generatedAt: parsed.generatedAt || new Date().toISOString(),
+  };
+
+  if (plan.steps.length === 0) {
+    throw new Error("Training plan has no steps");
+  }
+
+  return plan;
 }
 
 export async function generateStepDetail(request: StepDetailRequest): Promise<StepDetailResponse> {
