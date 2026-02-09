@@ -9,3 +9,5 @@
 | QCR-004 | CORRECTION: numbering collision — QCR-004 was reserved for transparency policy (previous session). Verification templates renumbered to QCR-005. | n/a | n/a | n/a | signed maerlined |
 | QCR-005 | Commit verification templates | `.verification/templates/` | low | approved by maerlined | git status clean PASS | `57c673f` |
 | QCR-004 | WITHDRAWN: transparency reframed as indirective (not enforceable as policy). See quality.md Indirectives section + skyn0t content/offline/note-indirectives-transparency.md | n/a | withdrawn | n/a | signed maerlined |
+| QCR-006 | Add Indirectives section to quality.md (transparency, trust, agency) | `memory/quality.md` | low | PENDING REVIEW — live-directed during conversation | n/a (memory file) | n/a |
+| QCR-007 | Add post-hoc QCR gate rule + DEV-012 cross-project log entry to quality.md | `memory/quality.md` | low | PENDING REVIEW — CAPA implementation for DEV-012 | n/a (memory file) | n/a |
