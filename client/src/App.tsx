@@ -1,4 +1,6 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { IntakeWizard } from "./components/IntakeWizard";
+import { TrainingFlow } from "./components/TrainingFlow";
 
 function Placeholder({ name }: { name: string }) {
   return (
@@ -12,8 +14,8 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Placeholder name="Intake Wizard" />} />
-        <Route path="/learn" element={<Placeholder name="Training Flow" />} />
+        <Route path="/" element={<IntakeWizard />} />
+        <Route path="/learn" element={<TrainingFlow />} />
         <Route path="/admin" element={<Placeholder name="Admin Setup" />} />
       </Routes>
     </BrowserRouter>
