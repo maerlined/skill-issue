@@ -4,6 +4,8 @@ import type {
   StepDetailRequest,
   StepDetailResponse,
   WorkspaceData,
+  AdaptiveIntakeRequest,
+  AdaptiveIntakeResponse,
 } from "../../../shared/types";
 
 const BASE = "/api";
@@ -35,5 +37,17 @@ export async function fetchStepDetail(
     body: JSON.stringify(request),
   });
   if (!res.ok) throw new Error("Failed to fetch step detail");
+  return res.json();
+}
+
+export async function submitAdaptiveIntake(
+  request: AdaptiveIntakeRequest
+): Promise<AdaptiveIntakeResponse> {
+  const res = await fetch(`${BASE}/adaptive-intake`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(request),
+  });
+  if (!res.ok) throw new Error("Failed to submit adaptive intake");
   return res.json();
 }

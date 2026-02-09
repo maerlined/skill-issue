@@ -1,22 +1,22 @@
-import type { WorkspaceData, WorkspaceMember, WorkspaceSpace } from "../../../shared/types.js";
+import type { WorkspaceData, WorkspaceMember, WorkspaceSpace, IngyWorkspaceData } from "../../../shared/types.js";
 import mockWorkspace from "../mock/workspace.json" with { type: "json" };
 
 const CLICKUP_API_BASE = "https://api.clickup.com/api/v2";
 
-export async function getWorkspaceData(): Promise<WorkspaceData> {
+export async function getWorkspaceData(): Promise<IngyWorkspaceData> {
   const useMock = process.env.CLICKUP_USE_MOCK !== "false";
 
   if (useMock) {
-    return mockWorkspace as WorkspaceData;
+    return mockWorkspace as IngyWorkspaceData;
   }
 
   const apiKey = process.env.CLICKUP_API_KEY;
   if (!apiKey) {
     console.warn("[clickup] No API key, falling back to mock data");
-    return mockWorkspace as WorkspaceData;
+    return mockWorkspace as IngyWorkspaceData;
   }
 
-  return fetchWorkspaceData(apiKey);
+  return fetchWorkspaceData(apiKey) as Promise<IngyWorkspaceData>;
 }
 
 // TODO: Real ClickUp API integration

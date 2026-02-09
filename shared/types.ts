@@ -78,3 +78,81 @@ export interface StepDetailResponse {
   stepId: string;
   detail: string;
 }
+
+// ── Adaptive intake ──
+
+export type QuestionType = "select" | "multi-select" | "text" | "slider";
+
+export interface QuestionOption {
+  value: string;
+  label: string;
+  description?: string;
+}
+
+export interface IntakeQuestion {
+  id: string;
+  prompt: string;
+  type: QuestionType;
+  options?: QuestionOption[];
+  placeholder?: string;
+  min?: number;
+  max?: number;
+  helperText?: string;
+}
+
+export interface QuestionAnswer {
+  questionId: string;
+  question: string;
+  answer: string | string[] | number;
+}
+
+export interface ConversationState {
+  answers: QuestionAnswer[];
+}
+
+export interface AdaptiveIntakeRequest {
+  conversationState: ConversationState;
+  config: AdminConfig;
+}
+
+export interface AdaptiveIntakeResponse {
+  type: "question" | "plan";
+  question?: IntakeQuestion;
+  plan?: TrainingPlan;
+}
+
+// ── Ingy domain model ──
+
+export interface Organization {
+  id: string;
+  name: string;
+  isMajor: boolean;
+  maturity: "new" | "growing" | "mature" | "declining";
+}
+
+export interface Deal {
+  id: string;
+  orgId: string;
+  stage: "quoted" | "negotiation" | "won" | "lost";
+  financeStatus: "quoted" | "invoiced" | "paid";
+  value: number;
+  probability: number;
+  closeMonth: string;
+}
+
+export interface OpenItem {
+  id: string;
+  orgId: string;
+  dealId?: string;
+  title: string;
+  owner: string;
+  dueDate: string;
+  type: "sales" | "ops" | "support";
+  status: "open" | "waiting" | "done";
+}
+
+export interface IngyWorkspaceData extends WorkspaceData {
+  organizations: Organization[];
+  deals: Deal[];
+  openItems: OpenItem[];
+}

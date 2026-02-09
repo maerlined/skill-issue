@@ -1,6 +1,15 @@
 import { Router } from "express";
-import type { IntakeRequest, IntakeResponse, StepDetailRequest, StepDetailResponse, LearningStyle } from "../../../shared/types.js";
-import { generateTrainingPlan, generateStepDetail } from "../services/claude.js";
+import type {
+  IntakeRequest,
+  IntakeResponse,
+  StepDetailRequest,
+  StepDetailResponse,
+  LearningStyle,
+  AdaptiveIntakeRequest,
+  AdaptiveIntakeResponse,
+  QuestionAnswer,
+} from "../../../shared/types.js";
+import { generateTrainingPlan, generateStepDetail, generateNextQuestionOrPlan } from "../services/claude.js";
 
 export const aiRouter = Router();
 
@@ -94,6 +103,126 @@ aiRouter.post("/step", async (req, res) => {
   } catch (err) {
     console.error("[ai/step]", err);
     res.status(500).json({ error: "Failed to generate step detail" });
+  }
+});
+
+// Validate AdaptiveIntakeRequest input
+function validateAdaptiveIntakeRequest(body: unknown): body is AdaptiveIntakeRequest {
+  if (!body || typeof body !== "object") return false;
+  const b = body as Record<string, unknown>;
+
+  if (!b.conversationState || typeof b.conversationState !== "object") return false;
+  const state = b.conversationState as Record<string, unknown>;
+
+  if (!Array.isArray(state.answers)) return false;
+
+  if (!b.config || typeof b.config !== "object") return false;
+
+  return true;
+}
+
+aiRouter.post("/adaptive-intake", async (req, res) => {
+  try {
+    if (!validateAdaptiveIntakeRequest(req.body)) {
+      return res.status(400).json({
+        error: "Invalid adaptive intake request",
+        details: "Missing or invalid required fields: conversationState.answers (array), config (object)",
+      });
+    }
+
+    const body = req.body as AdaptiveIntakeRequest;
+    const response = await generateNextQuestionOrPlan(body);
+    res.json(response);
+  } catch (err) {
+    console.error("[ai/adaptive-intake]", err);
+    res.status(500).json({ error: "Failed to generate adaptive intake response" });
+  }
+});
+
+// Test endpoint: Bastian persona — runs the full adaptive intake flow automatically
+aiRouter.get("/test-adaptive-intake", async (_req, res) => {
+  try {
+    const config = {
+      orgContext: "INGY — a <20-person startup selling B2B services",
+      clickupApiKey: "",
+      useMock: true,
+      strictness: 50,
+    };
+
+    // Bastian's canned answers, keyed by question number
+    const bastianAnswers: Record<number, { answer: string | string[] | number; matchHint: string }> = {
+      1: { answer: "ceo", matchHint: "role" },
+      2: { answer: ["revenue-visibility", "account-health"], matchHint: "priorities" },
+      3: { answer: "spreadsheets", matchHint: "tracking" },
+      4: { answer: "Quoted deals look the same as paid deals — I can't tell what's real revenue vs hopeful pipeline", matchHint: "frustration" },
+      5: { answer: 5, matchHint: "accounts" },
+      6: { answer: "step-by-step", matchHint: "learning" },
+      7: { answer: 15, matchHint: "time" },
+    };
+
+    const conversationLog: { questionNumber: number; question: string; answer: string | string[] | number }[] = [];
+    const answers: QuestionAnswer[] = [];
+    let finalPlan: AdaptiveIntakeResponse | null = null;
+
+    for (let round = 0; round < 10; round++) {
+      const request: AdaptiveIntakeRequest = {
+        conversationState: { answers },
+        config,
+      };
+
+      console.log(`\n[test-adaptive-intake] Round ${round + 1}, sending ${answers.length} answers`);
+      const response = await generateNextQuestionOrPlan(request);
+
+      if (response.type === "plan") {
+        console.log("[test-adaptive-intake] Plan received!");
+        finalPlan = response;
+        break;
+      }
+
+      if (!response.question) {
+        console.error("[test-adaptive-intake] No question in response");
+        break;
+      }
+
+      const q = response.question;
+      const questionNum = answers.length + 1;
+      const cannedAnswer = bastianAnswers[questionNum];
+
+      // Use canned answer if available, otherwise use first option or default text
+      let answerValue: string | string[] | number;
+      if (cannedAnswer) {
+        answerValue = cannedAnswer.answer;
+      } else if (q.options && q.options.length > 0) {
+        answerValue = q.options[0].value;
+      } else {
+        answerValue = "I'd like to understand the full picture";
+      }
+
+      console.log(`[test-adaptive-intake] Q${questionNum}: "${q.prompt}"`);
+      console.log(`[test-adaptive-intake] A${questionNum}: ${JSON.stringify(answerValue)}`);
+
+      conversationLog.push({
+        questionNumber: questionNum,
+        question: q.prompt,
+        answer: answerValue,
+      });
+
+      answers.push({
+        questionId: q.id,
+        question: q.prompt,
+        answer: answerValue,
+      });
+    }
+
+    res.json({
+      conversationLog,
+      plan: finalPlan?.plan || null,
+      totalQuestions: conversationLog.length,
+      _testNote: "Bastian (CEO) adaptive intake — full automated conversation",
+    });
+  } catch (err) {
+    console.error("[ai/test-adaptive-intake]", err);
+    res.status(500).json({ error: "Test adaptive intake failed", details: String(err) });
   }
 });
 

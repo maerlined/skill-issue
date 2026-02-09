@@ -1,23 +1,59 @@
 {
-  "workspace": { "name": "TechStartup HQ", "id": "mock-ws-1" },
+  "workspace": { "name": "Ingy HQ", "id": "mock-ws-ingy" },
   "members": [
-    { "name": "Alex", "role": "CEO", "accessLevel": "admin" },
-    { "name": "Jordan", "role": "Cloud Engineer", "accessLevel": "admin" },
-    { "name": "Sam", "role": "Dev Lead", "accessLevel": "member" },
-    { "name": "Taylor", "role": "Designer", "accessLevel": "member" }
+    { "name": "Bastian", "role": "CEO", "accessLevel": "admin" },
+    { "name": "Lucas", "role": "Cloud Engineer", "accessLevel": "admin" },
+    { "name": "Sam", "role": "Sales Lead", "accessLevel": "member" },
+    { "name": "Taylor", "role": "Customer Success", "accessLevel": "member" }
   ],
   "spaces": [
     {
-      "name": "Engineering",
-      "lists": ["Sprint Backlog", "Bug Tracker", "Tech Debt"]
+      "name": "Revenue Operations",
+      "lists": ["Pipeline", "Forecast Dashboard", "Deal Tracker"]
     },
     {
-      "name": "Product",
-      "lists": ["Roadmap", "Feature Requests", "Release Notes"]
+      "name": "Customers",
+      "lists": ["Account Overview", "Support Tickets", "Onboarding"]
     },
     {
-      "name": "Operations",
-      "lists": ["Hiring Pipeline", "Vendor Management", "IT Setup"]
+      "name": "Internal",
+      "lists": ["Sprint Board", "Hiring", "IT Requests"]
     }
+  ],
+  "organizations": [
+    { "id": "org-1", "name": "Acme Corp", "isMajor": true, "maturity": "mature" },
+    { "id": "org-2", "name": "TechStart Inc", "isMajor": true, "maturity": "growing" },
+    { "id": "org-3", "name": "Global Solutions", "isMajor": false, "maturity": "mature" },
+    { "id": "org-4", "name": "StartupXYZ", "isMajor": false, "maturity": "new" },
+    { "id": "org-5", "name": "Enterprise Co", "isMajor": true, "maturity": "declining" }
+  ],
+  "deals": [
+    { "id": "deal-1", "orgId": "org-1", "stage": "won", "financeStatus": "paid", "value": 120000, "probability": 100, "closeMonth": "2025-01" },
+    { "id": "deal-2", "orgId": "org-1", "stage": "negotiation", "financeStatus": "quoted", "value": 85000, "probability": 60, "closeMonth": "2025-04" },
+    { "id": "deal-3", "orgId": "org-2", "stage": "quoted", "financeStatus": "quoted", "value": 45000, "probability": 30, "closeMonth": "2025-03" },
+    { "id": "deal-4", "orgId": "org-2", "stage": "won", "financeStatus": "invoiced", "value": 95000, "probability": 100, "closeMonth": "2025-02" },
+    { "id": "deal-5", "orgId": "org-2", "stage": "negotiation", "financeStatus": "quoted", "value": 60000, "probability": 50, "closeMonth": "2025-04" },
+    { "id": "deal-6", "orgId": "org-3", "stage": "quoted", "financeStatus": "quoted", "value": 25000, "probability": 20, "closeMonth": "2025-05" },
+    { "id": "deal-7", "orgId": "org-3", "stage": "negotiation", "financeStatus": "quoted", "value": 35000, "probability": 40, "closeMonth": "2025-03" },
+    { "id": "deal-8", "orgId": "org-4", "stage": "quoted", "financeStatus": "quoted", "value": 15000, "probability": 15, "closeMonth": "2025-05" },
+    { "id": "deal-9", "orgId": "org-1", "stage": "won", "financeStatus": "paid", "value": 70000, "probability": 100, "closeMonth": "2025-02" },
+    { "id": "deal-10", "orgId": "org-4", "stage": "lost", "financeStatus": "quoted", "value": 20000, "probability": 0, "closeMonth": "2025-01" }
+  ],
+  "openItems": [
+    { "id": "item-1", "orgId": "org-1", "dealId": "deal-2", "title": "Send revised proposal to Acme", "owner": "Sam", "dueDate": "2025-02-15", "type": "sales", "status": "open" },
+    { "id": "item-2", "orgId": "org-1", "title": "Schedule QBR with Acme leadership", "owner": "Bastian", "dueDate": "2025-02-20", "type": "sales", "status": "waiting" },
+    { "id": "item-3", "orgId": "org-2", "dealId": "deal-4", "title": "Finalize TechStart onboarding docs", "owner": "Taylor", "dueDate": "2025-02-10", "type": "ops", "status": "open" },
+    { "id": "item-4", "orgId": "org-2", "dealId": "deal-5", "title": "Demo new features for TechStart expansion", "owner": "Sam", "dueDate": "2025-02-18", "type": "sales", "status": "open" },
+    { "id": "item-5", "orgId": "org-3", "title": "Resolve Global Solutions support ticket #412", "owner": "Taylor", "dueDate": "2025-02-05", "type": "support", "status": "open" },
+    { "id": "item-6", "orgId": "org-3", "dealId": "deal-7", "title": "Follow up on Global Solutions negotiation", "owner": "Sam", "dueDate": "2025-02-12", "type": "sales", "status": "waiting" },
+    { "id": "item-7", "orgId": "org-4", "title": "Send StartupXYZ welcome package", "owner": "Taylor", "dueDate": "2025-02-08", "type": "ops", "status": "done" },
+    { "id": "item-8", "orgId": "org-4", "dealId": "deal-8", "title": "Prepare StartupXYZ pricing proposal", "owner": "Sam", "dueDate": "2025-02-22", "type": "sales", "status": "open" },
+    { "id": "item-9", "orgId": "org-5", "title": "Enterprise Co renewal risk assessment", "owner": "Bastian", "dueDate": "2025-02-14", "type": "sales", "status": "open" },
+    { "id": "item-10", "orgId": "org-5", "title": "Investigate Enterprise Co declining usage", "owner": "Taylor", "dueDate": "2025-02-10", "type": "support", "status": "open" },
+    { "id": "item-11", "orgId": "org-1", "title": "Update Acme contract terms in system", "owner": "Lucas", "dueDate": "2025-02-28", "type": "ops", "status": "waiting" },
+    { "id": "item-12", "orgId": "org-2", "title": "Migrate TechStart data to new space", "owner": "Lucas", "dueDate": "2025-02-16", "type": "ops", "status": "open" },
+    { "id": "item-13", "orgId": "org-3", "dealId": "deal-6", "title": "Prepare Global Solutions case study draft", "owner": "Taylor", "dueDate": "2025-03-01", "type": "ops", "status": "open" },
+    { "id": "item-14", "orgId": "org-1", "dealId": "deal-1", "title": "Acme Corp paid deal — close project retrospective", "owner": "Bastian", "dueDate": "2025-01-30", "type": "ops", "status": "done" },
+    { "id": "item-15", "orgId": "org-2", "title": "TechStart Inc — set up API integration", "owner": "Lucas", "dueDate": "2025-02-25", "type": "ops", "status": "open" }
   ]
 }

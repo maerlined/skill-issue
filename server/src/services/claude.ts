@@ -1,7 +1,16 @@
 import Anthropic from "@anthropic-ai/sdk";
-import type { IntakeRequest, TrainingPlan, StepDetailRequest, StepDetailResponse } from "../../../shared/types.js";
+import type {
+  IntakeRequest,
+  TrainingPlan,
+  StepDetailRequest,
+  StepDetailResponse,
+  AdaptiveIntakeRequest,
+  AdaptiveIntakeResponse,
+  IngyWorkspaceData,
+} from "../../../shared/types.js";
 import { buildIntakePrompt } from "../prompts/intake.js";
 import { buildStepPrompt } from "../prompts/step.js";
+import { buildAdaptiveIntakePrompt } from "../prompts/adaptive-intake.js";
 import { getWorkspaceData } from "./clickup-adapter.js";
 
 const REQUEST_TIMEOUT_MS = 60_000;
@@ -103,4 +112,81 @@ export async function generateStepDetail(request: StepDetailRequest): Promise<St
     stepId: request.stepId,
     detail: text,
   };
+}
+
+const FALLBACK_QUESTION: AdaptiveIntakeResponse = {
+  type: "question",
+  question: {
+    id: "q-fallback",
+    prompt: "What brings you to ClickUp today?",
+    type: "select",
+    options: [
+      { value: "revenue", label: "Revenue tracking", description: "Pipeline, forecasts, and deal management" },
+      { value: "operations", label: "Team operations", description: "Task management and workflows" },
+      { value: "accounts", label: "Account management", description: "Customer health and relationships" },
+      { value: "exploring", label: "Just exploring", description: "Getting a feel for the platform" },
+    ],
+    helperText: "We'll tailor your experience based on this",
+  },
+};
+
+export async function generateNextQuestionOrPlan(
+  request: AdaptiveIntakeRequest
+): Promise<AdaptiveIntakeResponse> {
+  const workspace = await getWorkspaceData() as IngyWorkspaceData;
+  const prompt = buildAdaptiveIntakePrompt(request, workspace);
+
+  let text: string;
+  try {
+    text = await callClaude(prompt, 2048, "adaptive-intake");
+  } catch (err) {
+    console.error("[adaptive-intake] Claude call failed, returning fallback question:", err);
+    return FALLBACK_QUESTION;
+  }
+
+  // Parse JSON — try fenced block first, then raw object
+  const jsonMatch = text.match(/```json\n?([\s\S]*?)\n?```/) || text.match(/(\{[\s\S]*\})/);
+
+  if (!jsonMatch) {
+    console.warn("[adaptive-intake] Failed to extract JSON from response, returning fallback");
+    return FALLBACK_QUESTION;
+  }
+
+  try {
+    const parsed = JSON.parse(jsonMatch[1]) as AdaptiveIntakeResponse;
+
+    if (parsed.type === "plan" && parsed.plan) {
+      // Normalise plan fields
+      parsed.plan = {
+        userId: parsed.plan.userId || "user-1",
+        role: parsed.plan.role || "User",
+        learningStyle: parsed.plan.learningStyle || "show-me",
+        steps: (parsed.plan.steps || []).map((step: any, index: number) => ({
+          id: step.id || `step-${index + 1}`,
+          title: step.title || "Untitled step",
+          summary: step.summary || "Learn this ClickUp feature",
+          estimatedMinutes: step.estimatedMinutes || 3,
+          category: step.category || "navigation",
+          completed: step.completed ?? false,
+        })),
+        generatedAt: parsed.plan.generatedAt || new Date().toISOString(),
+      };
+
+      if (parsed.plan.steps.length === 0) {
+        console.warn("[adaptive-intake] Plan had 0 steps, returning fallback");
+        return FALLBACK_QUESTION;
+      }
+    } else if (parsed.type === "question" && parsed.question) {
+      // Ensure question has an id
+      parsed.question.id = parsed.question.id || `q-${request.conversationState.answers.length + 1}`;
+    } else {
+      console.warn("[adaptive-intake] Response has invalid type field, returning fallback");
+      return FALLBACK_QUESTION;
+    }
+
+    return parsed;
+  } catch (err) {
+    console.warn("[adaptive-intake] JSON parse failed, returning fallback:", err);
+    return FALLBACK_QUESTION;
+  }
 }
