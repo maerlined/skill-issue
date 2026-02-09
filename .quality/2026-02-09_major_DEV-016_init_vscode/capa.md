@@ -12,3 +12,16 @@
   - Option D: Quality changes go to their own micro-PRs per event
 - [ ] Add pre-commit check: if editing `.quality/` or `TODO.md`, verify you're on the intended branch
 - [ ] Document the chosen strategy in quality.md
+
+## Resolution — 2026-02-09 (QCR-012)
+
+**Option B selected** — quality/process files go to main via coordinator only.
+
+Implementation:
+- [x] All agent definitions updated: workers + reviewer prohibited from touching `.quality/`, `TODO.md`, or process files
+- [x] Coordinator is the single point of control for quality commits
+- [x] Quality commits go to main via small PRs (not direct push — per DEV-017 CAPA)
+- [ ] Document strategy in quality.md (deferred to next memory sync)
+- [ ] Pre-commit check (deferred — agent def guardrails sufficient for build session)
+
+**Status: CLOSED** — branch strategy decided, agent guardrails in place
