@@ -16,3 +16,4 @@
 | QCR-010 | Rewrite memory/tmux.md (profile system, SETUP hook, VS Code integration) | `memory/tmux.md` (reference) | low | PENDING REVIEW — aligned with timonX profile format | n/a (memory file) | n/a |
 | QCR-011 | Update MEMORY.md — add periodic review policy, timonX/tmux section update, new projects section | `memory/MEMORY.md` (index) | low | PENDING REVIEW — reflects session-2 changes | n/a (memory file) | n/a |
 | QCR-012 | Implement Option B branch strategy — update agent defs, close DEV-016 + DEV-017 CAPAs | `.claude/agents/*.md`, `.quality/` | low | approved by maerlined | pending | pending |
+| QCR-012 | UPDATED: commits `97da1c5` (QCR log), `e50a551` (agent defs), `e08c780` (DEV-016 CAPA), `fd99035` (DEV-017 CAPA), `4b57306` (README) | n/a | n/a | n/a | all committed | see list |
