@@ -19,3 +19,4 @@ Source for GitHub issues. Synced at session boundaries via Claude Code.
 - [ ] Explore dependabot as "taxi service" — piggyback weekly dependabot run to trigger Claude issue/review pickup (#15)
 - [ ] Define PR review thread resolution workflow — who resolves, when, how (#16)
 - [ ] Design quality-commit resilience for user interruptions — queue, bundling, or eventual consistency (#17)
+- [ ] Define branch strategy for quality/process files — dedicated branch, main exception, or eventual consistency (#18)
