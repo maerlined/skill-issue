@@ -15,3 +15,4 @@
 | QCR-009 | Rewrite memory/agent-teams.md (two-session pipeline, tmux integration) | `memory/agent-teams.md` (global policy) | low | PENDING REVIEW — corrected workflow per confused-session log | n/a (memory file) | n/a |
 | QCR-010 | Rewrite memory/tmux.md (profile system, SETUP hook, VS Code integration) | `memory/tmux.md` (reference) | low | PENDING REVIEW — aligned with timonX profile format | n/a (memory file) | n/a |
 | QCR-011 | Update MEMORY.md — add periodic review policy, timonX/tmux section update, new projects section | `memory/MEMORY.md` (index) | low | PENDING REVIEW — reflects session-2 changes | n/a (memory file) | n/a |
+| QCR-012 | Implement Option B branch strategy — update agent defs, close DEV-016 + DEV-017 CAPAs | `.claude/agents/*.md`, `.quality/` | low | approved by maerlined | pending | pending |
