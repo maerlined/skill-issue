@@ -8,3 +8,4 @@
 | QCR-004 | Commit verification templates | `.verification/templates/` | low | approved by maerlined | git status clean PASS | `57c673f` |
 | QCR-004 | CORRECTION: numbering collision — QCR-004 was reserved for transparency policy (previous session). Verification templates renumbered to QCR-005. | n/a | n/a | n/a | signed maerlined |
 | QCR-005 | Commit verification templates | `.verification/templates/` | low | approved by maerlined | git status clean PASS | `57c673f` |
+| QCR-004 | WITHDRAWN: transparency reframed as indirective (not enforceable as policy). See quality.md Indirectives section + skyn0t content/offline/note-indirectives-transparency.md | n/a | withdrawn | n/a | signed maerlined |
